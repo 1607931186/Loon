@@ -1,0 +1,11 @@
+#!name = SideStore 远程回环
+#!desc = 接管 10.7.0.1 流量并通过所选代理策略转发至家庭服务器，需服务端支持回环。
+#!icon = https://raw.githubusercontent.com/1607931186/Loon/main/Icon/swipt-icon.png
+#!loon_version = 3.5.3(1007)
+
+[General]
+ipv6-vif = off
+include-tun = 10.7.0.1/32
+
+[Rule]
+IP-CIDR,10.7.0.1/32,PROXY,no-resolve
