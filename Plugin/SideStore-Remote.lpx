@@ -5,6 +5,7 @@
 
 [General]
 ipv6-vif = off
+include-tun = 10.7.0.1/32
 
 [Rule]
 IP-CIDR,10.7.0.1/32,PROXY,no-resolve
