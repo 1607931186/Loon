@@ -6,8 +6,7 @@
  *       不使用新版 Script 语法（3.5.1(983)+）与 Build 988+ 才有的 API。
  *
  * 设计约束：
- *   - 只处理白名单域名（GitHub Raw、kelee.one 及其子域）上的 .lpx / .plugin，
- *     不碰普通 JS 与其他站点；
+ *   - 只处理 kelee.one 及其子域上的 .lpx / .plugin，不碰普通 JS 与其他站点；
  *   - 只删除 #!loon_version 整行，其余内容（含 #!source）原样保留；
  *   - 明文插件才处理：加密插件 / 二进制内容不做任何修改；
  *   - 无匹配字段、正文为空、脚本异常，一律放行原始响应。
@@ -35,16 +34,15 @@
         var url = ($request && $request.url) || "";
         var body = $response && $response.body;
 
-        // 1) 目标 URL：白名单域名下的 .lpx / .plugin。
+        // 1) 目标 URL：kelee.one 及其子域下的 .lpx / .plugin。
         //    插件规则里已经限定了范围，这里再兜一层，避免日后放宽规则时误伤。
         var bareUrl = url.split("#")[0];
         var pathOnly = bareUrl.split("?")[0].toLowerCase();
         var hostMatch = /^https:\/\/([^\/?#]+)/i.exec(bareUrl);
         var host = hostMatch ? hostMatch[1].toLowerCase().replace(/:\d+$/, "") : "";
-        var isGithubRaw = host === "raw.githubusercontent.com";
         var isKeleeOne = host === "kelee.one" || /\.kelee\.one$/.test(host);
         var isPluginFile = /\.(lpx|plugin)$/.test(pathOnly);
-        if (!(isGithubRaw || isKeleeOne) || !isPluginFile) {
+        if (!isKeleeOne || !isPluginFile) {
             log("SKIP: Not an allowed plugin host: " + url);
             return finish();
         }
