@@ -1,0 +1,15 @@
+#!name = Loon版本限制解除
+#!desc = 拦截 GitHub Raw 上的 .lpx / .plugin 下载，自动移除 #!loon_version 最低版本限制。仅供自用测试，解除限制不等于新版功能兼容。
+#!author = 1607931186
+#!homepage = https://github.com/1607931186/Loon
+#!tag = 功能增强
+#!date = 2026-12-17 11:00
+
+[Script]
+# 旧版 Script 语法：http-response + requires-body=true，兼容 Loon 3.5.1(982) 及更早版本
+# 只拦截 GitHub Raw 上的 .lpx / .plugin，普通 .js 与其他站点不受影响
+http-response ^https:\/\/raw\.githubusercontent\.com\/[^?#]+\.(lpx|plugin)(\?.*)?$ script-path = https://raw.githubusercontent.com/1607931186/Loon/refs/heads/main/Script/LoonVersion/LoonVersionUnlock.js, requires-body = true, binary-body-mode = false, timeout = 10, tag = Loon版本限制解除
+
+[MitM]
+# 插件内声明的 hostname 会追加到主配置的 MITM 列表，不会覆盖用户已有配置
+hostname = raw.githubusercontent.com

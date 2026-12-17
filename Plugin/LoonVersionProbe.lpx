@@ -1,0 +1,8 @@
+#!name = Loon版本限制测试
+#!desc = 仅用于验证 Loon 自身下载插件时能否被 MITM + Response Script 拦截，不承担实际网络功能
+#!author = 1607931186
+#!date = 2026-12-17 11:00
+#!loon_version = 99.0.0(99999)
+
+[Rule]
+DOMAIN,loon-version-probe.invalid,DIRECT
