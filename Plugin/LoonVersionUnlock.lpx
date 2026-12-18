@@ -2,6 +2,7 @@
 #!desc = 拦截 kelee.one 上的 .lpx / .plugin 下载，自动移除 #!loon_version 最低版本限制。仅供自用测试，解除限制不等于新版功能兼容。
 #!author = 1607931186
 #!homepage = https://github.com/1607931186/Loon
+#!icon = https://raw.githubusercontent.com/1607931186/Loon/refs/heads/main/Icon/Other-Icon/LoonVersionUnlock.png
 #!tag = 功能增强
 #!date = 2026-12-17 11:00
 
